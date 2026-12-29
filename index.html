@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090b">
+  <title>Shreyansh Sonar | Portfolio</title>
+  <meta name="description" content="Portfolio of Shreyansh Sonar — Computer Science student exploring technology, AI, digital systems, and business operations.">
+
+  <!-- Unique Studio Fonts: Syne (architectural display), Outfit (geometric body), JetBrains Mono (technical accents) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Icons & Tailwind CSS -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Outfit', 'sans-serif'],
+            heading: ['Syne', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================
+       Multi-Theme Studio Palette Tokens
+       ========================================= */
+    :root,
+    html[data-theme="obsidian"] {
+      color-scheme: dark;
+      --bg: #07080a;
+      --bg-elevated: #101216;
+      --bg-subtle: #171a21;
+      --nav-bg: rgba(16, 18, 22, 0.78);
+      --text: #fafafa;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --border: rgba(255, 255, 255, 0.085);
+      --border-hover: rgba(52, 211, 153, 0.5);
+      --accent: #34d399;
+      --accent-strong: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-glow: rgba(52, 211, 153, 0.22);
+      --accent-contrast: #042f2e;
+      --grid-line: rgba(255, 255, 255, 0.035);
+      --shadow: 0 22px 50px -24px rgba(0, 0, 0, 0.8);
+    }
+
+    html[data-theme="cobalt"] {
+      color-scheme: dark;
+      --bg: #050814;
+      --bg-elevated: #0c1226;
+      --bg-subtle: #141c38;
+      --nav-bg: rgba(12, 18, 38, 0.8);
+      --text: #f0f6ff;
+      --text-secondary: #9fb0d1;
+      --text-muted: #6c7ea3;
+      --border: rgba(147, 197, 253, 0.12);
+      --border-hover: rgba(56, 189, 248, 0.55);
+      --accent: #38bdf8;
+      --accent-strong: #0ea5e9;
+      --accent-soft: rgba(14, 165, 233, 0.15);
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --accent-contrast: #031524;
+      --grid-line: rgba(147, 197, 253, 0.045);
+      --shadow: 0 22px 50px -24px rgba(2, 6, 23, 0.85);
+    }
+
+    html[data-theme="violet"] {
+      color-scheme: dark;
+      --bg: #090611;
+      --bg-elevated: #130d21;
+      --bg-subtle: #1c1430;
+      --nav-bg: rgba(19, 13, 33, 0.8);
+      --text: #f7f4ff;
+      --text-secondary: #b9aed4;
+      --text-muted: #8477a3;
+      --border: rgba(196, 181, 253, 0.14);
+      --border-hover: rgba(167, 139, 250, 0.55);
+      --accent: #c084fc;
+      --accent-strong: #9333ea;
+      --accent-soft: rgba(168, 85, 247, 0.16);
+      --accent-glow: rgba(192, 132, 252, 0.26);
+      --accent-contrast: #ffffff;
+      --grid-line: rgba(196, 181, 253, 0.045);
+      --shadow: 0 22px 50px -24px rgba(10, 4, 24, 0.85);
+    }
+
+    html[data-theme="amber"] {
+      color-scheme: dark;
+      --bg: #0c0a08;
+      --bg-elevated: #171411;
+      --bg-subtle: #211d18;
+      --nav-bg: rgba(23, 20, 17, 0.82);
+      --text: #faf6f0;
+      --text-secondary: #bfb6aa;
+      --text-muted: #877e73;
+      --border: rgba(251, 191, 36, 0.14);
+      --border-hover: rgba(245, 158, 11, 0.55);
+      --accent: #fbbf24;
+      --accent-strong: #d97706;
+      --accent-soft: rgba(245, 158, 11, 0.15);
+      --accent-glow: rgba(251, 191, 36, 0.24);
+      --accent-contrast: #1c1205;
+      --grid-line: rgba(251, 191, 36, 0.04);
+      --shadow: 0 22px 50px -24px rgba(0, 0, 0, 0.85);
+    }
+
+    html[data-theme="alabaster"] {
+      color-scheme: light;
+      --bg: #f7f5f0;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #efece4;
+      --nav-bg: rgba(255, 255, 255, 0.86);
+      --text: #161513;
+      --text-secondary: #54514a;
+      --text-muted: #7d786e;
+      --border: rgba(22, 21, 19, 0.09);
+      --border-hover: rgba(5, 150, 105, 0.45);
+      --accent: #059669;
+      --accent-strong: #047857;
+      --accent-soft: rgba(5, 150, 105, 0.1);
+      --accent-glow: rgba(5, 150, 105, 0.14);
+      --accent-contrast: #ffffff;
+      --grid-line: rgba(22, 21, 19, 0.045);
+      --shadow: 0 20px 45px -24px rgba(22, 21, 19, 0.14);
+    }
+
+    /* =========================================
+       Base & Ambient Studio Lighting
+       ========================================= */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    ::selection {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Subtle architectural grid that fades out cleanly */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 35%, transparent 100%);
+    }
+
+    /* Animated Studio Light Orbs */
+    .bg-spotlight {
+      position: fixed;
+      top: -180px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(960px, 100vw);
+      height: 500px;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, var(--accent-glow) 0%, transparent 70%);
+      filter: blur(50px);
+      animation: studioPulse 9s ease-in-out infinite alternate;
+    }
+
+    .studio-orb {
+      position: fixed;
+      width: 360px;
+      height: 360px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+      filter: blur(60px);
+      pointer-events: none;
+      z-index: -1;
+      animation: studioDrift 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes studioPulse {
+      0% { opacity: 0.65; transform: translateX(-50%) scale(0.96); }
+      100% { opacity: 1; transform: translateX(-50%) scale(1.06); }
+    }
+
+    @keyframes studioDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(45px, -35px) scale(1.1); }
+      100% { transform: translate(-30px, 40px) scale(0.95); }
+    }
+
+    /* =========================================
+       Scroll Progress Bar
+       ========================================= */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-strong), var(--accent));
+      box-shadow: 0 0 12px var(--accent-glow);
+      z-index: 60;
+      transition: width 0.08s linear;
+    }
+
+    /* =========================================
+       Studio Spotlight Cards & Glass Panels
+       ========================================= */
+    .surface-card,
+    .surface-static {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, background-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    /* Mouse-tracking studio radial sheen */
+    .surface-card::before,
+    .surface-static::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(460px circle at var(--mouse-x) var(--mouse-y), var(--accent-soft), transparent 65%);
+      transition: opacity 0.35s ease;
+      z-index: 0;
+    }
+
+    .surface-card:hover::before,
+    .surface-static:hover::before {
+      opacity: 1;
+    }
+
+    .surface-card > *,
+    .surface-static > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .surface-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow), 0 0 28px -12px var(--accent-glow);
+    }
+
+    .subtle-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      transition: border-color 0.25s ease, background-color 0.35s ease, transform 0.25s ease;
+    }
+    .subtle-box:hover {
+      border-color: var(--border-hover);
+    }
+
+    /* =========================================
+       Studio Tabs & Sliding Indicator Effects
+       ========================================= */
+    .nav-pill {
+      background: var(--nav-bg);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.35);
+    }
+
+    .studio-tab-group {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .studio-tab-indicator {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      border-radius: 9999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-hover);
+      box-shadow: 0 0 20px -4px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), width 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .nav-link {
+      position: relative;
+      z-index: 1;
+      color: var(--text-secondary);
+      overflow: hidden;
+      transition: color 0.25s ease, transform 0.2s ease;
+    }
+
+    /* Subtle studio light sweep across tabs on hover */
+    .nav-link::after,
+    .filter-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.14) 50%, transparent 80%);
+      transform: translateX(-120%);
+      transition: transform 0.55s ease;
+      pointer-events: none;
+    }
+    .nav-link:hover::after,
+    .filter-btn:hover::after {
+      transform: translateX(120%);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--accent);
+    }
+
+    .filter-bar {
+      position: relative;
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 9999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .filter-btn {
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      transition: color 0.25s ease, transform 0.2s ease;
+    }
+    .filter-btn:hover {
+      color: var(--text);
+    }
+    .filter-btn.active {
+      color: var(--accent);
+    }
+
+    /* Card filter animation */
+    @keyframes cardPop {
+      0% { opacity: 0; transform: translateY(14px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .skill-card.animate-pop {
+      animation: cardPop 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* =========================================
+       Profile Avatar Studio Ring
+       ========================================= */
+    .avatar-ring {
+      position: relative;
+      padding: 2px;
+      border-radius: 9999px;
+      background: conic-gradient(from 0deg, var(--accent), transparent 45%, var(--accent-strong), var(--accent));
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+    }
+    .avatar-ring:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 22px -2px var(--accent-glow);
+    }
+
+    /* Theme Dropdown Panel */
+    #theme-menu {
+      transform-origin: top right;
+      transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #theme-menu.closed {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.96);
+      pointer-events: none;
+    }
+
+    .btn-primary {
+      background: var(--accent-strong);
+      color: var(--accent-contrast);
+      box-shadow: 0 8px 24px -8px var(--accent-glow);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease, box-shadow 0.25s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+      box-shadow: 0 14px 30px -8px var(--accent-glow);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-hover);
+      background: var(--bg-subtle);
+    }
+
+    .skill-pill {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .skill-pill:hover {
+      border-color: var(--border-hover);
+      color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px -6px var(--accent-glow);
+    }
+
+    .text-secondary { color: var(--text-secondary); }
+    .text-muted { color: var(--text-muted); }
+    .text-accent { color: var(--accent); }
+    .bg-accent-soft { background: var(--accent-soft); }
+
+    /* Form Inputs */
+    .form-input {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .form-input::placeholder { color: var(--text-muted); }
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px) scale(0.985);
+      transition: opacity 0.7s ease, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .delay-1 { transition-delay: 0.08s; }
+    .delay-2 { transition-delay: 0.16s; }
+    .delay-3 { transition-delay: 0.24s; }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 70;
+      transform: translateY(120%);
+      opacity: 0;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    }
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <!-- Hidden File Input for Attaching Profile Image Icon -->
+  <input type="file" id="avatar-upload-input" accept="image/*" class="hidden" aria-label="Upload profile photo">
+
+  <!-- Top Reading Progress Line -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Subtle Architectural & Studio Light Background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-spotlight" aria-hidden="true"></div>
+  <div class="studio-orb top-[35%] -left-24" aria-hidden="true"></div>
+  <div class="studio-orb bottom-[10%] -right-24" style="animation-delay: -6s;" aria-hidden="true"></div>
+
+  <!-- Floating Pill Navigation -->
+  <header class="fixed top-4 inset-x-0 z-50 px-4 sm:px-6">
+    <nav class="nav-pill max-w-4xl mx-auto rounded-full px-3 sm:px-4 h-14 flex items-center justify-between gap-2" aria-label="Primary Navigation">
+      <!-- Brand with Interactive Profile Image Icon -->
+      <div class="flex items-center gap-2.5 pl-1 pr-2 py-1">
+        <button type="button" class="avatar-upload-trigger avatar-ring group relative w-9 h-9 flex-shrink-0 cursor-pointer focus:outline-none" title="Click to attach or change your profile icon" aria-label="Attach profile photo">
+          <span class="w-full h-full rounded-full overflow-hidden flex items-center justify-center relative" style="background: var(--bg-subtle);">
+            <!-- To hardcode your image permanently when deploying, set src="your-photo.jpg" and remove the 'hidden' class -->
+            <img data-avatar-img alt="Shreyansh Sonar" class="hidden w-full h-full object-cover">
+            <span data-avatar-fallback class="font-mono text-xs font-semibold text-accent">SS</span>
+            <span class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+              <i class="ph ph-camera text-sm"></i>
+            </span>
+          </span>
+        </button>
+        <a href="#home" class="font-heading font-bold text-sm tracking-tight hidden sm:inline hover:text-accent transition-colors">Shreyansh Sonar</a>
+      </div>
+
+      <!-- Desktop Studio Tabs with Sliding Pill Indicator -->
+      <div id="nav-tab-group" class="studio-tab-group hidden md:flex items-center gap-1 text-sm font-medium p-1 rounded-full">
+        <span id="nav-indicator" class="studio-tab-indicator" aria-hidden="true"></span>
+        <a href="#about" data-section="about" class="nav-link px-3.5 py-1.5 rounded-full">About</a>
+        <a href="#skills" data-section="skills" class="nav-link px-3.5 py-1.5 rounded-full">Skills</a>
+        <a href="#experience" data-section="experience" class="nav-link px-3.5 py-1.5 rounded-full">Experience</a>
+        <a href="#education" data-section="education" class="nav-link px-3.5 py-1.5 rounded-full">Education</a>
+        <a href="#contact" data-section="contact" class="nav-link px-3.5 py-1.5 rounded-full">Contact</a>
+      </div>
+
+      <!-- Actions: Multi-Theme Studio Switcher + Connect -->
+      <div class="flex items-center gap-2 relative">
+        <button id="theme-menu-btn" type="button" class="h-9 px-3 rounded-full subtle-box flex items-center gap-2 text-xs font-medium text-secondary hover:text-accent transition-colors" aria-label="Choose theme" aria-expanded="false" aria-controls="theme-menu" title="Switch Studio Theme">
+          <span id="active-theme-dot" class="w-2.5 h-2.5 rounded-full" style="background: var(--accent);"></span>
+          <span class="hidden sm:inline font-mono">Theme</span>
+          <i class="ph ph-caret-down text-xs"></i>
+        </button>
+
+        <!-- Theme Picker Dropdown -->
+        <div id="theme-menu" class="closed absolute right-0 top-12 w-52 surface-static rounded-2xl p-2 z-50" role="menu" aria-label="Theme options">
+          <p class="px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-widest text-muted">Studio Themes</p>
+          <button type="button" data-theme-choice="obsidian" class="theme-option w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium hover:bg-white/5 transition-colors">
+            <span class="flex items-center gap-2.5"><span class="w-3.5 h-3.5 rounded-full bg-emerald-400 border border-white/20"></span>Obsidian Emerald</span>
+            <i class="ph ph-check text-accent opacity-0 check-icon"></i>
+          </button>
+          <button type="button" data-theme-choice="cobalt" class="theme-option w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium hover:bg-white/5 transition-colors">
+            <span class="flex items-center gap-2.5"><span class="w-3.5 h-3.5 rounded-full bg-sky-400 border border-white/20"></span>Midnight Cobalt</span>
+            <i class="ph ph-check text-accent opacity-0 check-icon"></i>
+          </button>
+          <button type="button" data-theme-choice="violet" class="theme-option w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium hover:bg-white/5 transition-colors">
+            <span class="flex items-center gap-2.5"><span class="w-3.5 h-3.5 rounded-full bg-purple-400 border border-white/20"></span>Cyber Violet</span>
+            <i class="ph ph-check text-accent opacity-0 check-icon"></i>
+          </button>
+          <button type="button" data-theme-choice="amber" class="theme-option w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium hover:bg-white/5 transition-colors">
+            <span class="flex items-center gap-2.5"><span class="w-3.5 h-3.5 rounded-full bg-amber-400 border border-white/20"></span>Carbon Gold</span>
+            <i class="ph ph-check text-accent opacity-0 check-icon"></i>
+          </button>
+          <button type="button" data-theme-choice="alabaster" class="theme-option w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium hover:bg-black/5 transition-colors">
+            <span class="flex items-center gap-2.5"><span class="w-3.5 h-3.5 rounded-full bg-stone-200 border border-stone-400"></span>Alabaster Light</span>
+            <i class="ph ph-check text-accent opacity-0 check-icon"></i>
+          </button>
+        </div>
+
+        <a href="#contact" class="hidden sm:inline-flex btn-primary rounded-full px-4 py-2 text-xs font-semibold items-center gap-1.5">
+          Connect <i class="ph ph-arrow-up-right text-sm"></i>
+        </a>
+        <button id="mobile-menu-btn" type="button" class="md:hidden w-9 h-9 rounded-full subtle-box flex items-center justify-center" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <i id="mobile-menu-icon" class="ph ph-list text-lg"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu" class="fixed inset-0 z-40 flex flex-col justify-center items-center gap-6 px-6 translate-x-full transition-transform duration-300 md:hidden" style="background: var(--bg);" aria-hidden="true">
+    <a href="#about" class="mobile-link font-heading text-2xl font-bold hover:text-accent transition-colors">01. About</a>
+    <a href="#skills" class="mobile-link font-heading text-2xl font-bold hover:text-accent transition-colors">02. Skills</a>
+    <a href="#experience" class="mobile-link font-heading text-2xl font-bold hover:text-accent transition-colors">03. Experience</a>
+    <a href="#education" class="mobile-link font-heading text-2xl font-bold hover:text-accent transition-colors">04. Education</a>
+    <a href="#contact" class="mobile-link font-heading text-2xl font-bold hover:text-accent transition-colors">05. Contact</a>
+  </div>
+
+  <main class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+
+    <!-- =========================================
+         HERO SECTION (Editorial Asymmetric Bento)
+         ========================================= -->
+    <section id="home" class="pt-32 pb-20 sm:pt-40 sm:pb-28">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Left: Primary Narrative -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="reveal inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full subtle-box text-xs font-mono text-secondary">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style="background: var(--accent);"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2" style="background: var(--accent);"></span>
+            </span>
+            Open to internships &amp; collaborations
+          </div>
+
+          <h1 class="reveal delay-1 font-heading font-extrabold tracking-tight text-4xl sm:text-5xl lg:text-6xl leading-[1.08]">
+            Shreyansh K. Sonar
+            <span class="block text-secondary font-semibold text-2xl sm:text-3xl lg:text-4xl mt-3 leading-snug">
+              Bridging <span class="text-accent">Computer Science</span> &amp; Business Operations.
+            </span>
+          </h1>
+
+          <p class="reveal delay-2 text-secondary text-base sm:text-lg leading-relaxed max-w-2xl">
+            B.Sc. Computer Science undergraduate in Mumbai with hands-on experience across CRM, MIS reporting, digital marketing, HR administration, and real estate operations. Focused on AI, data, and building practical digital systems.
+          </p>
+
+          <div class="reveal delay-3 flex flex-wrap items-center gap-3 pt-2">
+            <a href="#contact" class="btn-primary rounded-full px-6 py-3 text-sm font-semibold inline-flex items-center gap-2">
+              Get in Touch <i class="ph ph-paper-plane-tilt text-base"></i>
+            </a>
+            <button type="button" id="hero-copy-email" class="btn-secondary rounded-full px-5 py-3 text-sm font-medium inline-flex items-center gap-2">
+              <i class="ph ph-copy text-base text-accent"></i> Copy Email
+            </button>
+            <div class="flex items-center gap-2 ml-1">
+              <a href="https://www.linkedin.com/in/shreyanshsonar" target="_blank" rel="noopener noreferrer" class="btn-secondary w-11 h-11 rounded-full flex items-center justify-center text-lg" aria-label="LinkedIn">
+                <i class="ph ph-linkedin-logo"></i>
+              </a>
+              <a href="https://www.instagram.com/shrysnr" target="_blank" rel="noopener noreferrer" class="btn-secondary w-11 h-11 rounded-full flex items-center justify-center text-lg" aria-label="Instagram">
+                <i class="ph ph-instagram-logo"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Bento Snapshot Card -->
+        <div class="lg:col-span-5 reveal delay-2">
+          <div class="surface-static rounded-3xl p-6 sm:p-7 space-y-5">
+            <div class="flex items-center justify-between gap-3 border-b pb-4" style="border-color: var(--border);">
+              <div class="flex items-center gap-3.5">
+                <!-- Synced Profile Image Icon with Upload Trigger -->
+                <button type="button" class="avatar-upload-trigger avatar-ring group relative w-14 h-14 flex-shrink-0 cursor-pointer focus:outline-none" title="Attach or update your profile photo" aria-label="Attach profile photo">
+                  <span class="w-full h-full rounded-full overflow-hidden flex items-center justify-center relative" style="background: var(--bg-subtle);">
+                    <img data-avatar-img alt="Shreyansh Sonar" class="hidden w-full h-full object-cover">
+                    <span data-avatar-fallback class="font-heading text-base font-bold text-accent">SS</span>
+                    <span class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+                      <i class="ph ph-camera-plus text-lg"></i>
+                    </span>
+                  </span>
+                </button>
+                <div>
+                  <p class="font-mono text-[11px] uppercase tracking-widest text-muted">Profile Snapshot</p>
+                  <p class="font-heading font-bold text-base mt-0.5">Mumbai, India</p>
+                  <div class="flex items-center gap-2 mt-1">
+                    <button type="button" class="avatar-upload-trigger text-[11px] font-mono text-accent hover:underline">
+                      + Attach Photo
+                    </button>
+                    <button type="button" id="avatar-reset-btn" class="hidden text-[11px] font-mono text-muted hover:text-red-400">
+                      · Reset
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="font-mono text-[11px] uppercase tracking-widest text-muted">Local (IST)</p>
+                <p id="mumbai-clock" class="font-mono text-sm font-medium text-accent mt-0.5">--:-- --</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="subtle-box rounded-2xl p-4">
+                <i class="ph ph-graduation-cap text-xl text-accent"></i>
+                <p class="font-mono text-[11px] uppercase text-muted mt-2.5">Degree</p>
+                <p class="font-heading font-semibold text-sm mt-0.5">B.Sc. Comp. Sci.</p>
+                <p class="text-xs text-muted mt-0.5">FY · 2026–2027</p>
+              </div>
+              <div class="subtle-box rounded-2xl p-4">
+                <i class="ph ph-buildings text-xl text-accent"></i>
+                <p class="font-mono text-[11px] uppercase text-muted mt-2.5">Experience</p>
+                <p class="font-heading font-semibold text-sm mt-0.5">MIS, CRM &amp; Ops</p>
+                <p class="text-xs text-muted mt-0.5">Real Estate Tech</p>
+              </div>
+            </div>
+
+            <div class="subtle-box rounded-2xl p-4">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-muted mb-2.5">Current Focus Areas</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-accent-soft text-accent">AI &amp; GenAI</span>
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-accent-soft text-accent">Python &amp; SQL</span>
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-accent-soft text-accent">Data Analytics</span>
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-accent-soft text-accent">Digital Systems</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         01 / ABOUT SECTION
+         ========================================= -->
+    <section id="about" class="py-20 sm:py-24 border-t" style="border-color: var(--border);">
+      <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+        <div>
+          <span class="font-mono text-xs text-accent tracking-widest uppercase">01 / Introduction</span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl tracking-tight mt-2">About Me</h2>
+        </div>
+        <p class="text-muted text-sm max-w-md">Combining technical fundamentals with real-world operational execution.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6">
+        <!-- Narrative Card -->
+        <div class="lg:col-span-7 reveal delay-1 surface-static rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div class="space-y-4 text-secondary text-base leading-relaxed">
+            <p>
+              I am currently pursuing my first year of <strong class="font-semibold" style="color: var(--text);">B.Sc. Computer Science</strong> at Prahladrai Dalmia Lions College, Mumbai. My interests sit right at the intersection of software, digital systems, business operations, and team leadership.
+            </p>
+            <p>
+              Alongside my studies, I have built practical experience in CRM management, MIS reporting, digital marketing, HR and administration, and real estate operations. Working across both technical tools and business workflows has taught me how to align systems with the people who rely on them.
+            </p>
+          </div>
+
+          <blockquote class="subtle-box rounded-2xl p-5 border-l-2" style="border-left-color: var(--accent);">
+            <p class="text-sm sm:text-base italic leading-relaxed" style="color: var(--text);">
+              "My goal is to grow into a versatile technology professional who combines analytical thinking, practical execution, and continuous learning to create meaningful impact."
+            </p>
+          </blockquote>
+        </div>
+
+        <!-- Core Interests Bento Grid -->
+        <div class="lg:col-span-5 reveal delay-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
+          <div class="surface-card rounded-2xl p-5">
+            <div class="w-10 h-10 rounded-xl bg-accent-soft text-accent flex items-center justify-center mb-3.5">
+              <i class="ph ph-code text-xl"></i>
+            </div>
+            <h3 class="font-heading font-bold text-sm">Coding &amp; Software</h3>
+            <p class="text-xs text-secondary mt-1.5 leading-relaxed">Building strong programming foundations across Python, C/C++, and SQL.</p>
+          </div>
+
+          <div class="surface-card rounded-2xl p-5">
+            <div class="w-10 h-10 rounded-xl bg-accent-soft text-accent flex items-center justify-center mb-3.5">
+              <i class="ph ph-brain text-xl"></i>
+            </div>
+            <h3 class="font-heading font-bold text-sm">AI &amp; Generative AI</h3>
+            <p class="text-xs text-secondary mt-1.5 leading-relaxed">Exploring LLM workflows, prompt engineering, and applied AI tools.</p>
+          </div>
+
+          <div class="surface-card rounded-2xl p-5">
+            <div class="w-10 h-10 rounded-xl bg-accent-soft text-accent flex items-center justify-center mb-3.5">
+              <i class="ph ph-chart-line-up text-xl"></i>
+            </div>
+            <h3 class="font-heading font-bold text-sm">Data &amp; Systems</h3>
+            <p class="text-xs text-secondary mt-1.5 leading-relaxed">Turning raw operational records into clear MIS dashboards and insights.</p>
+          </div>
+
+          <div class="surface-card rounded-2xl p-5">
+            <div class="w-10 h-10 rounded-xl bg-accent-soft text-accent flex items-center justify-center mb-3.5">
+              <i class="ph ph-users-three text-xl"></i>
+            </div>
+            <h3 class="font-heading font-bold text-sm">Leadership &amp; Ops</h3>
+            <p class="text-xs text-secondary mt-1.5 leading-relaxed">Coordinating teams, streamlining processes, and solving business bottlenecks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         02 / SKILLS & TOOLS SECTION (Interactive Filter)
+         ========================================= -->
+    <section id="skills" class="py-20 sm:py-24 border-t" style="border-color: var(--border);">
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="font-mono text-xs text-accent tracking-widest uppercase">02 / Capabilities</span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl tracking-tight mt-2">Skills &amp; Tools</h2>
+        </div>
+        <!-- Category Filter Controls (Studio Sliding Pill Bar) -->
+        <div id="skills-tab-group" class="studio-tab-group filter-bar" role="tablist" aria-label="Filter skills by category">
+          <span id="filter-indicator" class="studio-tab-indicator" aria-hidden="true"></span>
+          <button type="button" class="filter-btn active rounded-full px-4 py-2 text-xs font-medium" data-filter="all">All</button>
+          <button type="button" class="filter-btn rounded-full px-4 py-2 text-xs font-medium" data-filter="technical">Technical</button>
+          <button type="button" class="filter-btn rounded-full px-4 py-2 text-xs font-medium" data-filter="digital">Digital</button>
+          <button type="button" class="filter-btn rounded-full px-4 py-2 text-xs font-medium" data-filter="business">Business</button>
+          <button type="button" class="filter-btn rounded-full px-4 py-2 text-xs font-medium" data-filter="professional">Professional</button>
+        </div>
+      </div>
+
+      <div id="skills-grid" class="grid md:grid-cols-2 gap-6">
+        <!-- Technical -->
+        <article class="skill-card reveal surface-card rounded-3xl p-6 sm:p-7" data-category="technical">
+          <div class="flex items-center justify-between mb-5">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-accent-soft text-accent flex items-center justify-center">
+                <i class="ph ph-terminal-window text-xl"></i>
+              </span>
+              <h3 class="font-heading font-bold text-lg">Technical &amp; Technology</h3>
+            </div>
+            <span class="font-mono text-xs text-muted">09</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">Python</span>
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">C</span>
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">C++</span>
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">R Programming</span>
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">MySQL</span>
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">AI &amp; GenAI</span>
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">Prompt Engineering</span>
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">Data Analytics</span>
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">Programming Fundamentals</span>
+          </div>
+        </article>
+
+        <!-- Digital & Productivity -->
+        <article class="skill-card reveal delay-1 surface-card rounded-3xl p-6 sm:p-7" data-category="digital">
+          <div class="flex items-center justify-between mb-5">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-accent-soft text-accent flex items-center justify-center">
+                <i class="ph ph-laptop text-xl"></i>
+              </span>
+              <h3 class="font-heading font-bold text-lg">Digital &amp; Productivity</h3>
+            </div>
+            <span class="font-mono text-xs text-muted">08</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">Google Sheets</span>
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">Microsoft Excel</span>
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">CRM Systems</span>
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">MIS Reporting</span>
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">Canva</span>
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">Digital Marketing</span>
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">AI Tools &amp; LLMs</span>
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">Research</span>
+          </div>
+        </article>
+
+        <!-- Business & Operations -->
+        <article class="skill-card reveal surface-card rounded-3xl p-6 sm:p-7" data-category="business">
+          <div class="flex items-center justify-between mb-5">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-accent-soft text-accent flex items-center justify-center">
+                <i class="ph ph-briefcase text-xl"></i>
+              </span>
+              <h3 class="font-heading font-bold text-lg">Business &amp; Operations</h3>
+            </div>
+            <span class="font-mono text-xs text-muted">06</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">CRM Operations</span>
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">MIS Dashboards</span>
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">Lead Management</span>
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">HR &amp; Administration</span>
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">Real Estate Operations</span>
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">Process Coordination</span>
+          </div>
+        </article>
+
+        <!-- Professional Skills -->
+        <article class="skill-card reveal delay-1 surface-card rounded-3xl p-6 sm:p-7" data-category="professional">
+          <div class="flex items-center justify-between mb-5">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-accent-soft text-accent flex items-center justify-center">
+                <i class="ph ph-sparkle text-xl"></i>
+              </span>
+              <h3 class="font-heading font-bold text-lg">Professional Skills</h3>
+            </div>
+            <span class="font-mono text-xs text-muted">06</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">Analytical Thinking</span>
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">Problem Solving</span>
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">Communication</span>
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">Leadership</span>
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">Teamwork</span>
+            <span class="skill-pill rounded-lg px-3 py-1.5 text-xs font-medium">Adaptability</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================
+         03 / EXPERIENCE SECTION
+         ========================================= -->
+    <section id="experience" class="py-20 sm:py-24 border-t" style="border-color: var(--border);">
+      <div class="reveal mb-12">
+        <span class="font-mono text-xs text-accent tracking-widest uppercase">03 / Work History</span>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl tracking-tight mt-2">Practical Experience</h2>
+      </div>
+
+      <article class="reveal surface-static rounded-3xl p-6 sm:p-8 lg:p-10">
+        <div class="grid lg:grid-cols-12 gap-8">
+          <!-- Left Role Metadata -->
+          <div class="lg:col-span-4 space-y-4 lg:border-r lg:pr-8" style="border-color: var(--border);">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-accent-soft text-accent">
+              Real Estate · Operations
+            </span>
+            <div>
+              <h3 class="font-heading font-bold text-xl sm:text-2xl leading-snug">MIS, CRM &amp; Digital Operations</h3>
+              <p class="text-secondary font-medium text-sm mt-2">The Closures Real Estate Private Limited</p>
+            </div>
+            <div class="pt-2 space-y-2 text-xs font-mono text-muted">
+              <div class="flex items-center gap-2">
+                <i class="ph ph-map-pin text-sm text-accent"></i>
+                <span>Mumbai, India</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="ph ph-clock-counter-clockwise text-sm text-accent"></i>
+                <span>Previous Professional Experience</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Impact Pillars -->
+          <div class="lg:col-span-8 grid sm:grid-cols-2 gap-4">
+            <div class="subtle-box rounded-2xl p-5">
+              <div class="flex items-center gap-2.5 mb-2.5">
+                <i class="ph ph-chart-bar text-xl text-accent"></i>
+                <h4 class="font-heading font-bold text-sm">MIS &amp; Reporting</h4>
+              </div>
+              <p class="text-secondary text-sm leading-relaxed">
+                Prepared structured operational reports, maintained clean datasets, and supported spreadsheet-based dashboards for performance tracking.
+              </p>
+            </div>
+
+            <div class="subtle-box rounded-2xl p-5">
+              <div class="flex items-center gap-2.5 mb-2.5">
+                <i class="ph ph-users text-xl text-accent"></i>
+                <h4 class="font-heading font-bold text-sm">CRM &amp; Lead Operations</h4>
+              </div>
+              <p class="text-secondary text-sm leading-relaxed">
+                Supported customer database management, tracked lead lifecycles end-to-end, and coordinated timely team follow-ups.
+              </p>
+            </div>
+
+            <div class="subtle-box rounded-2xl p-5">
+              <div class="flex items-center gap-2.5 mb-2.5">
+                <i class="ph ph-megaphone text-xl text-accent"></i>
+                <h4 class="font-heading font-bold text-sm">Digital Marketing</h4>
+              </div>
+              <p class="text-secondary text-sm leading-relaxed">
+                Contributed to marketing creatives, digital communication assets, and promotional campaign execution.
+              </p>
+            </div>
+
+            <div class="subtle-box rounded-2xl p-5">
+              <div class="flex items-center gap-2.5 mb-2.5">
+                <i class="ph ph-clipboard-text text-xl text-accent"></i>
+                <h4 class="font-heading font-bold text-sm">HR &amp; Administration</h4>
+              </div>
+              <p class="text-secondary text-sm leading-relaxed">
+                Assisted with administrative coordination, structured documentation, and smooth day-to-day business operations.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =========================================
+         04 / EDUCATION SECTION (Vertical Timeline)
+         ========================================= -->
+    <section id="education" class="py-20 sm:py-24 border-t" style="border-color: var(--border);">
+      <div class="reveal mb-12">
+        <span class="font-mono text-xs text-accent tracking-widest uppercase">04 / Academic Background</span>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl tracking-tight mt-2">Education</h2>
+      </div>
+
+      <div class="relative pl-6 sm:pl-8 space-y-6 before:content-[''] before:absolute before:left-[11px] sm:before:left-[15px] before:top-3 before:bottom-3 before:w-px" style="--tw-bg-opacity: 1;">
+        <!-- Timeline Vertical Line -->
+        <div class="absolute left-[11px] sm:left-[15px] top-4 bottom-4 w-px" style="background: var(--border);" aria-hidden="true"></div>
+
+        <!-- Item 1 -->
+        <article class="reveal relative surface-card rounded-3xl p-6 sm:p-7">
+          <span class="absolute -left-[21px] sm:-left-[25px] top-8 w-3.5 h-3.5 rounded-full border-2" style="background: var(--accent); border-color: var(--bg);"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <span class="font-mono text-xs text-accent uppercase tracking-wider">Undergraduate · Current</span>
+            <span class="font-mono text-xs text-muted px-2.5 py-1 rounded-full subtle-box w-fit">2026 – 2027 (FY)</span>
+          </div>
+          <h3 class="font-heading font-bold text-lg sm:text-xl">B.Sc. Computer Science</h3>
+          <p class="text-secondary text-sm mt-1">Prahladrai Dalmia Lions College, Malad West, Mumbai</p>
+        </article>
+
+        <!-- Item 2 -->
+        <article class="reveal delay-1 relative surface-card rounded-3xl p-6 sm:p-7">
+          <span class="absolute -left-[21px] sm:-left-[25px] top-8 w-3.5 h-3.5 rounded-full border-2" style="background: var(--bg-subtle); border-color: var(--accent);"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <span class="font-mono text-xs text-muted uppercase tracking-wider">Higher Secondary Education</span>
+            <span class="font-mono text-xs text-muted px-2.5 py-1 rounded-full subtle-box w-fit">Maharashtra State Board</span>
+          </div>
+          <h3 class="font-heading font-bold text-lg sm:text-xl">Science — PCMB</h3>
+          <p class="text-secondary text-sm mt-1">Physics, Chemistry, Mathematics &amp; Biology</p>
+        </article>
+
+        <!-- Item 3 -->
+        <article class="reveal delay-2 relative surface-card rounded-3xl p-6 sm:p-7">
+          <span class="absolute -left-[21px] sm:-left-[25px] top-8 w-3.5 h-3.5 rounded-full border-2" style="background: var(--bg-subtle); border-color: var(--border-hover);"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <span class="font-mono text-xs text-muted uppercase tracking-wider">Secondary Education</span>
+            <span class="font-mono text-xs text-muted px-2.5 py-1 rounded-full subtle-box w-fit">Maharashtra State Board</span>
+          </div>
+          <h3 class="font-heading font-bold text-lg sm:text-xl">SSC</h3>
+          <p class="text-secondary text-sm mt-1">Rishi Valmiki Eco School</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================
+         05 / CONTACT SECTION (Direct + Quick Composer)
+         ========================================= -->
+    <section id="contact" class="py-20 sm:py-24 border-t" style="border-color: var(--border);">
+      <div class="reveal surface-static rounded-3xl p-6 sm:p-10 lg:p-12">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <!-- Left Info -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="font-mono text-xs text-accent tracking-widest uppercase">05 / Connect</span>
+              <h2 class="font-heading font-extrabold text-3xl sm:text-4xl tracking-tight mt-2">
+                Let's build something <span class="text-accent">meaningful.</span>
+              </h2>
+              <p class="text-secondary text-sm sm:text-base leading-relaxed mt-4">
+                Interested in connecting, sharing ideas, or exploring opportunities across technology, data, and digital operations? Reach out directly.
+              </p>
+            </div>
+
+            <!-- Direct Contact Cards -->
+            <div class="space-y-3">
+              <div class="subtle-box rounded-2xl p-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-10 h-10 rounded-xl bg-accent-soft text-accent flex items-center justify-center flex-shrink-0">
+                    <i class="ph ph-envelope-simple text-xl"></i>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-mono text-[11px] text-muted uppercase">Email</p>
+                    <p class="text-sm font-medium truncate">shreyanshsonar7@gmail.com</p>
+                  </div>
+                </div>
+                <button type="button" id="contact-copy-email" class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-medium flex-shrink-0">
+                  Copy
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <a href="https://www.linkedin.com/in/shreyanshsonar" target="_blank" rel="noopener noreferrer" class="subtle-box rounded-2xl p-4 flex items-center gap-3 hover:border-emerald-500/40 transition-colors">
+                  <i class="ph ph-linkedin-logo text-xl text-accent"></i>
+                  <span class="text-sm font-medium">LinkedIn</span>
+                </a>
+                <a href="https://www.instagram.com/shrysnr" target="_blank" rel="noopener noreferrer" class="subtle-box rounded-2xl p-4 flex items-center gap-3 hover:border-emerald-500/40 transition-colors">
+                  <i class="ph ph-instagram-logo text-xl text-accent"></i>
+                  <span class="text-sm font-medium">Instagram</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Quick Email Composer Form -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="sender-name" class="block font-mono text-xs text-muted uppercase mb-2">Your Name</label>
+                  <input id="sender-name" type="text" required placeholder="Alex Mehta" class="form-input w-full rounded-xl px-4 py-3 text-sm">
+                </div>
+                <div>
+                  <label for="sender-subject" class="block font-mono text-xs text-muted uppercase mb-2">Subject</label>
+                  <input id="sender-subject" type="text" required placeholder="Opportunity / Collaboration" class="form-input w-full rounded-xl px-4 py-3 text-sm">
+                </div>
+              </div>
+              <div>
+                <label for="sender-message" class="block font-mono text-xs text-muted uppercase mb-2">Message</label>
+                <textarea id="sender-message" rows="4" required placeholder="Hi Shreyansh, I'd love to connect regarding..." class="form-input w-full rounded-xl px-4 py-3 text-sm resize-none"></textarea>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                <p class="text-xs text-muted">Opens your default email client pre-filled with your message.</p>
+                <button type="submit" class="btn-primary rounded-full px-6 py-3 text-sm font-semibold inline-flex items-center justify-center gap-2">
+                  Draft Email <i class="ph ph-arrow-up-right text-base"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="border-t py-8 px-5 sm:px-6" style="border-color: var(--border);">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-muted">
+      <p>© <span id="year"></span> Shreyansh K. Sonar · Built with precision.</p>
+      <a href="#home" class="hover:text-accent transition-colors inline-flex items-center gap-1.5">
+        Back to top <i class="ph ph-arrow-up"></i>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Non-blocking Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="surface-static rounded-2xl px-4 py-3 flex items-center gap-2.5 text-sm font-medium">
+    <i class="ph ph-check-circle text-lg text-accent"></i>
+    <span id="toast-message">Email copied to clipboard</span>
+  </div>
+
+  <script>
+    (() => {
+      const EMAIL = 'shreyanshsonar7@gmail.com';
+      const root = document.documentElement;
+
+      /* -----------------------------------------
+         1. Multi-Theme Studio Switcher
+         ----------------------------------------- */
+      const THEMES = {
+        obsidian: { meta: '#07080a', label: 'Obsidian Emerald' },
+        cobalt:   { meta: '#050814', label: 'Midnight Cobalt' },
+        violet:   { meta: '#090611', label: 'Cyber Violet' },
+        amber:    { meta: '#0c0a08', label: 'Carbon Gold' },
+        alabaster:{ meta: '#f7f5f0', label: 'Alabaster Light' }
+      };
+
+      const themeMenuBtn = document.getElementById('theme-menu-btn');
+      const themeMenu = document.getElementById('theme-menu');
+      const themeOptions = document.querySelectorAll('.theme-option');
+      const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+      function getInitialTheme() {
+        try {
+          const saved = localStorage.getItem('shreyansh-studio-theme');
+          if (saved && THEMES[saved]) return saved;
+        } catch (_) {}
+        return 'obsidian';
+      }
+
+      function applyTheme(themeKey, notify = false) {
+        const key = THEMES[themeKey] ? themeKey : 'obsidian';
+        root.dataset.theme = key;
+        if (themeColorMeta) themeColorMeta.setAttribute('content', THEMES[key].meta);
+
+        themeOptions.forEach(opt => {
+          const isSelected = opt.dataset.themeChoice === key;
+          const icon = opt.querySelector('.check-icon');
+          if (icon) icon.style.opacity = isSelected ? '1' : '0';
+          opt.classList.toggle('text-accent', isSelected);
+        });
+
+        try { localStorage.setItem('shreyansh-studio-theme', key); } catch (_) {}
+        if (notify) showToast(`Theme switched to ${THEMES[key].label}`);
+      }
+
+      function toggleThemeMenu(forceState) {
+        const isClosed = themeMenu.classList.contains('closed');
+        const shouldOpen = typeof forceState === 'boolean' ? forceState : isClosed;
+        themeMenu.classList.toggle('closed', !shouldOpen);
+        themeMenuBtn.setAttribute('aria-expanded', String(shouldOpen));
+      }
+
+      applyTheme(getInitialTheme(), false);
+
+      themeMenuBtn?.addEventListener('click', e => {
+        e.stopPropagation();
+        toggleThemeMenu();
+      });
+
+      themeOptions.forEach(opt => {
+        opt.addEventListener('click', () => {
+          applyTheme(opt.dataset.themeChoice, true);
+          toggleThemeMenu(false);
+        });
+      });
+
+      document.addEventListener('click', e => {
+        if (!themeMenu.contains(e.target) && !themeMenuBtn.contains(e.target)) {
+          toggleThemeMenu(false);
+        }
+      });
+
+      /* -----------------------------------------
+         2. Profile Image Icon Upload & Persistence
+         ----------------------------------------- */
+      const avatarInput = document.getElementById('avatar-upload-input');
+      const avatarTriggers = document.querySelectorAll('.avatar-upload-trigger');
+      const avatarImgs = document.querySelectorAll('[data-avatar-img]');
+      const avatarFallbacks = document.querySelectorAll('[data-avatar-fallback]');
+      const avatarResetBtn = document.getElementById('avatar-reset-btn');
+      const AVATAR_KEY = 'shreyansh-portfolio-avatar';
+
+      function setAvatarImage(dataUrl) {
+        const hasImage = Boolean(dataUrl);
+        avatarImgs.forEach(img => {
+          if (hasImage) {
+            img.src = dataUrl;
+            img.classList.remove('hidden');
+          } else {
+            img.removeAttribute('src');
+            img.classList.add('hidden');
+          }
+        });
+        avatarFallbacks.forEach(fb => fb.classList.toggle('hidden', hasImage));
+        avatarResetBtn?.classList.toggle('hidden', !hasImage);
+      }
+
+      // Restore saved avatar icon if present
+      try {
+        const savedAvatar = localStorage.getItem(AVATAR_KEY);
+        if (savedAvatar) setAvatarImage(savedAvatar);
+      } catch (_) {}
+
+      avatarTriggers.forEach(btn => {
+        btn.addEventListener('click', () => avatarInput?.click());
+      });
+
+      avatarInput?.addEventListener('change', event => {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+          showToast('Please select a valid image file.');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = e => {
+          const result = e.target?.result;
+          if (typeof result === 'string') {
+            setAvatarImage(result);
+            try {
+              localStorage.setItem(AVATAR_KEY, result);
+            } catch (_) {
+              // Storage quota exceeded for very large images; still shown for current session
+            }
+            showToast('Profile icon updated!');
+          }
+        };
+        reader.readAsDataURL(file);
+        avatarInput.value = '';
+      });
+
+      avatarResetBtn?.addEventListener('click', () => {
+        setAvatarImage(null);
+        try { localStorage.removeItem(AVATAR_KEY); } catch (_) {}
+        showToast('Profile icon reset to monogram.');
+      });
+
+      /* -----------------------------------------
+         3. Studio Mouse-Tracking Card Spotlight
+         ----------------------------------------- */
+      const studioCards = document.querySelectorAll('.surface-card, .surface-static');
+      studioCards.forEach(card => {
+        card.addEventListener('mousemove', e => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        }, { passive: true });
+      });
+
+      /* -----------------------------------------
+         4. Sliding Studio Tab Indicator Helper
+         ----------------------------------------- */
+      function moveStudioIndicator(indicatorEl, targetEl, containerEl) {
+        if (!indicatorEl || !containerEl) return;
+        if (!targetEl) {
+          indicatorEl.style.opacity = '0';
+          return;
+        }
+        const containerRect = containerEl.getBoundingClientRect();
+        const targetRect = targetEl.getBoundingClientRect();
+        if (targetRect.width === 0) return;
+
+        indicatorEl.style.width = `${targetRect.width}px`;
+        indicatorEl.style.height = `${targetRect.height}px`;
+        indicatorEl.style.transform = `translate(${targetRect.left - containerRect.left}px, ${targetRect.top - containerRect.top}px)`;
+        indicatorEl.style.opacity = '1';
+      }
+
+      /* -----------------------------------------
+         5. Mobile Navigation Drawer
+         ----------------------------------------- */
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const menuIcon = document.getElementById('mobile-menu-icon');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      function setMenuOpen(open) {
+        mobileMenu.classList.toggle('translate-x-full', !open);
+        mobileMenu.classList.toggle('translate-x-0', open);
+        mobileMenu.setAttribute('aria-hidden', String(!open));
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        menuIcon.className = open ? 'ph ph-x text-lg' : 'ph ph-list text-lg';
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      menuBtn.addEventListener('click', () => {
+        setMenuOpen(menuBtn.getAttribute('aria-expanded') !== 'true');
+      });
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => setMenuOpen(false));
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          setMenuOpen(false);
+          toggleThemeMenu(false);
+        }
+      });
+
+      /* -----------------------------------------
+         6. Scroll Progress & Nav Studio Tab Scroll-Spy
+         ----------------------------------------- */
+      const progressBar = document.getElementById('scroll-progress');
+      const navTabGroup = document.getElementById('nav-tab-group');
+      const navIndicator = document.getElementById('nav-indicator');
+      const navLinks = document.querySelectorAll('.nav-link[data-section]');
+      const sections = Array.from(navLinks).map(link => document.getElementById(link.dataset.section)).filter(Boolean);
+      let activeNavLink = null;
+
+      function updateScrollUI() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        progressBar.style.width = pct + '%';
+
+        let currentSection = '';
+        sections.forEach(sec => {
+          const top = sec.offsetTop - 160;
+          if (scrollTop >= top) currentSection = sec.id;
+        });
+
+        activeNavLink = null;
+        navLinks.forEach(link => {
+          const isMatch = link.dataset.section === currentSection;
+          link.classList.toggle('active', isMatch);
+          if (isMatch) activeNavLink = link;
+        });
+
+        moveStudioIndicator(navIndicator, activeNavLink, navTabGroup);
+      }
+
+      // Hover preview on desktop nav studio tabs
+      navLinks.forEach(link => {
+        link.addEventListener('mouseenter', () => moveStudioIndicator(navIndicator, link, navTabGroup));
+      });
+      navTabGroup?.addEventListener('mouseleave', () => {
+        moveStudioIndicator(navIndicator, activeNavLink, navTabGroup);
+      });
+
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      /* -----------------------------------------
+         7. Scroll Reveal Observer
+         ----------------------------------------- */
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        revealEls.forEach(el => observer.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('visible'));
+      }
+
+      /* -----------------------------------------
+         8. Interactive Skills Studio Tabs & Pop Animation
+         ----------------------------------------- */
+      const skillsTabGroup = document.getElementById('skills-tab-group');
+      const filterIndicator = document.getElementById('filter-indicator');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const skillCards = document.querySelectorAll('.skill-card');
+
+      function updateFilterIndicator() {
+        const activeBtn = document.querySelector('.filter-btn.active');
+        moveStudioIndicator(filterIndicator, activeBtn, skillsTabGroup);
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+          updateFilterIndicator();
+
+          skillCards.forEach((card, idx) => {
+            const match = filter === 'all' || card.dataset.category === filter;
+            card.style.display = match ? '' : 'none';
+            if (match) {
+              card.classList.remove('animate-pop');
+              void card.offsetWidth; // trigger reflow for replay
+              card.style.animationDelay = `${idx * 45}ms`;
+              card.classList.add('animate-pop');
+            }
+          });
+        });
+      });
+
+      // Position indicators cleanly after fonts load and on resize
+      window.addEventListener('resize', () => {
+        updateFilterIndicator();
+        moveStudioIndicator(navIndicator, activeNavLink, navTabGroup);
+      });
+      setTimeout(updateFilterIndicator, 120);
+
+      /* -----------------------------------------
+         9. Copy Email with Toast (iframe-safe)
+         ----------------------------------------- */
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastMsg.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+      }
+
+      function copyEmail() {
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = EMAIL;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          showToast('Email copied: ' + EMAIL);
+        } catch (_) {
+          showToast('Email: ' + EMAIL);
+        }
+      }
+
+      document.getElementById('hero-copy-email')?.addEventListener('click', copyEmail);
+      document.getElementById('contact-copy-email')?.addEventListener('click', copyEmail);
+
+      /* -----------------------------------------
+         7. Quick Mailto Composer Form
+         ----------------------------------------- */
+      const contactForm = document.getElementById('contact-form');
+      contactForm?.addEventListener('submit', event => {
+        event.preventDefault();
+        const name = document.getElementById('sender-name').value.trim();
+        const subject = document.getElementById('sender-subject').value.trim();
+        const message = document.getElementById('sender-message').value.trim();
+
+        const fullSubject = encodeURIComponent(subject || 'Portfolio Inquiry');
+        const fullBody = encodeURIComponent(`Hi Shreyansh,\n\n${message}\n\nBest regards,\n${name}`);
+        window.location.href = `mailto:${EMAIL}?subject=${fullSubject}&body=${fullBody}`;
+        showToast('Opening your email client...');
+      });
+
+      /* -----------------------------------------
+         8. Live Mumbai (IST) Clock & Footer Year
+         ----------------------------------------- */
+      const clockEl = document.getElementById('mumbai-clock');
+      function updateMumbaiClock() {
+        try {
+          const formatter = new Intl.DateTimeFormat('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true
+          });
+          if (clockEl) clockEl.textContent = formatter.format(new Date()).toUpperCase();
+        } catch (_) {
+          if (clockEl) clockEl.textContent = 'IST (UTC+5:30)';
+        }
+      }
+      updateMumbaiClock();
+      setInterval(updateMumbaiClock, 30000);
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
